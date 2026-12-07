@@ -1,0 +1,29 @@
+server noarchive string orb_startmap = ""; // dev: "Map_Name" to start directly into a parsed map
+server noarchive int orb_report = 0; // dev: 1 reports maps, 2 also advances intermissions
+server noarchive string orb_summon = ""; // dev: classes to line up in front of the player (frozen unless orb_summonlive)
+server noarchive int orb_summonlive = 0; // dev: summoned classes act
+server noarchive int orb_god = 0; // dev: player can't be hurt
+server noarchive int orb_killall = 0; // dev: at this level tic, kill every monster (logs what died)
+server noarchive string orb_goto = ""; // dev: "x,y" or "x,y,angle" at level tic 20, "|" queues more maps
+
+user string orb_highscore_1 = "";
+user string orb_highscore_2 = "";
+user string orb_highscore_3 = "";
+user string orb_highscore_4 = "";
+user string orb_highscore_5 = "";
+user string orb_highscore_6 = "";
+user string orb_highscore_7 = "";
+server noarchive string orb_count = ""; // dev: class to count every 70 tics
+server noarchive nosave string orb_test = ""; // dev: feature check to run (Scripts/Orb/DevTests.zs, tools/featuretests.sh)
+server noarchive nosave string orb_openmenu = ""; // dev: menu to open (once) 30 tics into the level, for tools/menushot.sh
+
+// Orb's Options menu (ORB.EXE 0x382d2): each one on as Orb ships it
+nosave bool orb_shading = true; // distance shading and fog
+nosave bool orb_flats = true; // textured floors and ceilings
+nosave bool orb_clouds = true; // moving cloud skies
+nosave bool orb_sky = true; // open sky (off: plain ceiling)
+nosave bool orb_patches = true; // wall patches (writing, banners, blood)
+nosave bool orb_fovset = false; // the 80-degree default (closer to DOS) has been applied once
+
+// Distance shading and ambient brightness: 0 off (brightest), 1 default, 2 darkest
+user float orb_shadestrength = 1.0;

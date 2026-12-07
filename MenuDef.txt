@@ -1,0 +1,149 @@
+// The TC game picker with space for the Orb entry.
+ListMenu "GameMenu"
+{
+	Linespacing 29
+	Selector "Selector", -10, -6
+
+	Font "BigFont", "TrueWhite"
+	StaticTextCentered 160, 0, "$M_GAME"
+
+	Position 72, 32
+	Box 308, 191, -8
+
+	Font "BigFont", "WolfMenuGray", "WolfMenuLightGray"
+	GameSelection "$EP_WOLF", "w", "GAME_Wolf", "WL6"
+	GameSelection "$EP_SOD", "s", "GAME_Spear", "SOD"
+	GameSelection "$EP_SD2", "r", "GAME_SD2", "SD2"
+	GameSelection "$EP_SD3", "u", "GAME_SD3", "SD3"
+	TextItemCentered "$EP_CUSTOM", "e", "MapMenu", "GAME_Custom"
+	GameSelection "Orb of Dilaaria", "o", "GAME_ORB", "ODL"
+
+	Class "OrbGameMenu" // Escape keeps the list up (Scripts/Orb/GameMenu.zs)
+}
+
+// The TC's MainMenu with a game-aware Read This entry.
+ListMenu "MainMenu"
+{
+	// As Orb draws it: church backdrop, title at the top, items on the right
+	OrbBackdrop "ODLV0120", "M_MENU", 88, 0
+	Selector "M_SEL1", -24, -1
+
+	Position 183, 48
+
+	TextItem "$M_NEW", "n", "PlayerclassMenu"
+	OrbSoundLink "$M_SOUND", "s", "SoundOptions"
+	TextItem "$M_OPTIONS", "c", "TCOptions"
+	OrbOptionsItem "Options", "o", "OrbOptions"
+	WolfMPTextItem "$MNU_PLAYERSETUP", "p", "WolfNewPlayerMenu"
+	TextItem "$M_LOAD", "l", "LoadGameMenu"
+
+	WolfTextItemDisabled "$M_SAVE", "", "", 0
+	Font "BigFont", "WolfMenuGray", "WolfMenuLightGray"
+	WolfTextItem "$M_SAVE", "s", "SaveGameMenu", 1
+
+	TextItem "$M_VIDEOOPTIONS", "w", "VideoModeMenu"
+
+	IfOption(ReadThis)
+	{
+		Font "BigFont", "WolfMenuYellow", "WolfMenuYellowBright"
+		OrbManual "$M_READTHIS", "r", "HelpMenu", 0, 0
+		Font "BigFont", "WolfMenuGray", "WolfMenuLightGray"
+		OrbManual "$M_READTHIS", "r", "HelpMenu", 1, 0
+	}
+
+	// As in Orb (and Wolf3D): End Game takes High Scores' place in a game;
+	// the TC always shows it to get back to its game picker, which Orb hasn't
+	OrbScores "High Scores", "h", "HighScores", 0 // Orb's label (ORB.EXE 0x37f02)
+	WolfTextItem "$M_ENDGAME", "e", "EndGameMenu", 1
+
+	WolfTextItem "$M_BACKTODEMO", "b", "CloseMenu", 0
+	Font "BigFont", "WolfMenuYellow", "WolfMenuYellowBright"
+	WolfTextItem "$M_BACKTOGAME", "b", "CloseMenu", 1
+	Font "BigFont", "WolfMenuGray", "WolfMenuLightGray"
+
+	TextItem "$M_QUIT", "q", "QuitMenu"
+}
+
+ListMenu "SkillMenu"
+{
+	Font "BigFont", "WolfMenuYellowBright"
+	Title 160, 78, "$M_SKILL"
+	Position 75, 102
+	Box 260, 58, 0
+	Font "BigFont", "WolfMenuGray", "WolfMenuLightGray"
+	Class "OrbSkillMenu"
+}
+
+// The TC's options, less what Orb doesn't use (as AReyeP trims them):
+// no rotation sprites, door key colours, music style, fast fireballs or
+// pushwall distance, and Orb's own Options menu has its flats
+OptionMenu "TCOptions"
+{
+	Title "$M_OPTIONS"
+
+	SubMenu "$M_ENGINEOPTIONS",				"OptionsMenu"
+	StaticText ""
+	StaticText "$M_GAMEPLAYOPTIONS", 1
+	Option "$M_OPTIONSMOVEMENT",				"g_momentum", "YesNo"
+	Option "$M_OPTIONSFREELOOK",				"freelook", "YesNo"
+	Option "$M_OPTIONSCHEATS",				"goobers", "YesNo"
+	Slider "$M_OPTIONSMPENEMYBUFF",			"g_buffpercent", 0.0, 1.0, 0.05, 2
+	StaticText ""
+	StaticText "$M_COSMETICOPTIONS", 1
+	Option "$M_OPTIONSLOADING",				"g_nointro", "YesNo"
+	Option "$M_OPTIONSPUFFS",				"g_noblood", "NoYes"
+	Option "$M_OPTIONSDYNAMICLIGHTS", 		"g_dynamiclights", "YesNo"
+	Slider "Distance Shading",				"orb_shadestrength", 0.0, 2.0, 0.25, 2
+	Slider "Field of View",					"fov", 75, 120, 5, 0
+	Option "$M_OPTIONSMENUBACK",			"g_menubackstyle", "BackStyle"
+	Option "$M_OPTIONSHITWALLSND",			"g_wallhitsounds", "YesNo"
+	StaticText ""
+	StaticText "$M_HUDOPTIONS", 1
+	Option "$M_OPTIONSHUDSTYLE",			"hud_althud", "YesNo"
+	Option "$M_OPTIONSFADESTYLE",			"g_fadestyle", "YesNo"
+	Slider "$M_OPTIONSFADESPEED",			"g_fizzlespeed", 0.5, 4.0, 0.5, 1, "g_fadestyle", 1
+	Option "$M_OPTIONSVIEWBOB",				"g_viewbobscale", "YesNo"
+	Option "$M_OPTIONSTRANLSLATEWPN",		"g_translatewpnsprites", "YesNo"
+	Option "$M_OPTIONSBORDER",				"g_borderstyle", "BorderStyle"
+	Option "$M_OPTIONSHUDRATIO",			"g_hudratio", "ForceRatios"
+	StaticText ""
+	StaticText "$M_COMPATABILITYOPTIONS", 1
+	Option "$M_OPTIONSDEAFGUARDDOORS",		"g_deafguarddoors", "DeafGuardTileOptions"
+	StaticText ""
+	SafeCommand	"$M_OPTIONSRESET",			"g_resetdefaults"
+	SafeCommand	"$M_OPTIONSSAVE",			"writeini"
+	Command "$OPTMNU_CONSOLE",				"menuconsole"
+}
+
+// Orb's own Options menu (ORB.EXE 0x382d2); Show FPS and Messages are the engine's
+OptionMenu "OrbOptions"
+{
+	Title "$M_OPTIONS"
+	Class "OrbSoundOptions"
+	Option "Shading/Fog", "orb_shading", "OnOff"
+	Option "Textured Flats", "orb_flats", "OnOff"
+	Option "Clouds", "orb_clouds", "OnOff"
+	Option "Sky", "orb_sky", "OnOff"
+	Option "Wall Patches", "orb_patches", "OnOff"
+	Option "Messages", "show_messages", "OnOff"
+	Option "Show FPS", "vid_fps", "OnOff"
+}
+
+OptionMenu "OrbSoundOptions"
+{
+	Title "$SNDMNU_TITLE"
+	Position 24
+	Class "OrbSoundOptions"
+
+	OrbSoundHeading "ODLV0014"
+	Slider "$SNDMNU_SFXVOLUME", "snd_sfxvolume", 0, 1, 0.05, 2
+
+	OrbSoundHeading "ODLV0015"
+	Option "$SNDMNU_RANDOMIZEPITCHES", "snd_pitched", "OnOff"
+	Option "$ADVSNDMNU_SAMPLERATE", "snd_samplerate", "SampleRates"
+
+	OrbSoundHeading "ODLV0016"
+	Slider "$SNDMNU_MUSICVOLUME", "snd_musicvolume", 0, 1, 0.05, 2
+	Submenu "$SNDMNU_MIDIDEVICE", "MidiDevicesMenu"
+	Submenu "All audio settings", "SoundOptions"
+}

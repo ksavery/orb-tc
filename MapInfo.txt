@@ -1,0 +1,6 @@
+gameinfo
+{
+	AddEventHandlers = "OrbLevel", "OrbFlats", "OrbLights", "OrbWeather", "OrbCheats", "OrbDevReport", "OrbDevTests", "OrbPresentation"
+	PlayerClasses = "ODLPlayer"
+	StatScreen_Single = "OrbStats"
+}

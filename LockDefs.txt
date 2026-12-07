@@ -1,0 +1,18 @@
+// Orb of Dilaaria's two keys (OperateDoor 0x19f90: locks 4 and 5 need keys 1
+// and 2). Locks match key classes exactly, so Orb's placed and dropped keys
+// are listed by name; the messages are the game's own (VGAGRAPH 202).
+Lock 60
+{
+	//$Title "Gold Key"
+	Any { YellowKey ODLKey1 ODLStatic43 }
+	Message "$ORB_MSG_98_0"
+	MapColor 228 216 0
+}
+
+Lock 61
+{
+	//$Title "Silver Key"
+	Any { BlueKey ODLKey2 ODLStatic44 }
+	Message "$ORB_MSG_100_0"
+	MapColor 192 192 192
+}

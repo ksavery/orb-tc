@@ -1,0 +1,8 @@
+# Staged Orb of Dilaaria data and generated packs (never commit)
+*.ODL
+*.ORB
+run/
+__pycache__/
+*.ipk3
+*.pk3
+tools/.venv/
